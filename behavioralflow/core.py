@@ -34,15 +34,19 @@ class Aprendente:
     if not antecedente or all(item == "" for item in antecedente):
         raise ValueError("O atributo 'antecedente' não pode ser vazio nem conter apenas strings vazias.")
 
+    # verifica se a ação anterior foi reforçada, caso não, aplica a extinção
+    # (antes de trocar o antecedente, para extinguir no contexto em que a ação foi emitida)
+    if not self.refocado:
+      self._extincao()
+
     # define o antecedente atual como o parametro de antecedente recebido
     self.antecedente_atual = antecedente
 
     # resgata o aprendizado relacionado ao antecedente atual e passa para respostas_atuais, se não houver será definodo como respostas_padrao
     self.respostas_atuais = self._resgatar_aprendizado()
 
-    # verifica se foi reforçado, caso não, entra na função de extinção e depois de variação
+    # se a ação anterior não foi reforçada, tenta a variação (já no contexto atual)
     if not self.refocado:
-      self._extincao()
       variacao = self._variacao()
       if variacao is not None:
         self.acao_atual = variacao

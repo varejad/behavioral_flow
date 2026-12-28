@@ -67,6 +67,4 @@ for i in range(100):
     #chamar função para executar a ação definida acima
     executar_acao(acao)
     
-#for item in exemplo1.antecedentes_e_respostas:    print(f"{item}:  {exemplo1.antecedentes_e_respostas[item]}")
-
-#print(f"\n\n{exemplo1.antecedentes_e_respostas}")
+for item in exemplo1.antecedentes_e_respostas:    print(f"{item}:  {exemplo1.antecedentes_e_respostas[item]}")
